@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Painel de agendamentos da Barbearia Barba Roxa." />
+  <title>Painel do barbeiro | Barba Roxa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="barbeiro.css" />
+</head>
+
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="index.html" aria-label="Voltar para o agendamento">
+        <span class="brand-mark">BR</span>
+        <span><b>BARBA</b> ROXA</span>
+      </a>
+
+      <nav class="sidebar-nav" aria-label="Menu do painel">
+        <button class="nav-item active" type="button" data-filter="todos">
+          <span aria-hidden="true">▦</span>
+          Agenda
+        </button>
+        <button class="nav-item" type="button" data-filter="Confirmado">
+          <span aria-hidden="true">✓</span>
+          Confirmados
+        </button>
+        <button class="nav-item" type="button" data-filter="Em atendimento">
+          <span aria-hidden="true">◷</span>
+          Em atendimento
+        </button>
+        <button class="nav-item" type="button" data-filter="Concluido">
+          <span aria-hidden="true">◎</span>
+          Concluídos
+        </button>
+      </nav>
+
+      <div class="profile">
+        <span class="profile-avatar">L</span>
+        <div>
+          <strong>Lucas</strong>
+          <small>Barbeiro</small>
+        </div>
+        <button class="profile-more" type="button" aria-label="Mais opções">•••</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <span class="eyebrow">Painel do profissional</span>
+          <h1>Minha agenda</h1>
+        </div>
+        <a class="booking-link" href="index.html">Novo agendamento</a>
+      </header>
+
+      <section class="stats" aria-label="Resumo do dia">
+        <article class="stat-card">
+          <span class="stat-icon gold" aria-hidden="true">◷</span>
+          <div>
+            <small>Agendamentos</small>
+            <strong id="total-count">0</strong>
+          </div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon green" aria-hidden="true">✓</span>
+          <div>
+            <small>Confirmados</small>
+            <strong id="confirmed-count">0</strong>
+          </div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon blue" aria-hidden="true">◎</span>
+          <div>
+            <small>Concluídos</small>
+            <strong id="completed-count">0</strong>
+          </div>
+        </article>
+      </section>
+
+      <section class="agenda-section">
+        <div class="agenda-toolbar">
+          <div class="date-switcher">
+            <button id="previous-day" type="button" aria-label="Dia anterior">‹</button>
+            <div>
+              <small>Agenda do dia</small>
+              <strong id="agenda-date">Hoje</strong>
+            </div>
+            <button id="next-day" type="button" aria-label="Próximo dia">›</button>
+          </div>
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="appointment-search" type="search" placeholder="Buscar cliente" />
+          </label>
+        </div>
+
+        <div class="appointment-list" id="appointment-list" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="barbeiro.js"></script>
+</body>
+
+</html>

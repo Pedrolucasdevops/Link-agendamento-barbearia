@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Agende seu horário na Barbearia Barba Roxa." />
+  <title>Agendamento | Barba Roxa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <main class="booking-card">
+    <header class="hero">
+      <div class="hero-photo" role="img" aria-label="Barbeiro e ambiente da Barbearia Barba Roxa"></div>
+      <div class="hero-shade"></div>
+      <div class="brand">
+        <img class="brand-profile-photo" src="images/Foto%20principal.jfif" alt="Foto do barbeiro principal" />
+        <span class="brand-name">BARBA <b>ROXA</b></span>
+        <span class="brand-caption">BARBEARIA DESDE 2018</span>
+      </div>
+      <p class="hero-kicker">Seu momento. Seu estilo.</p>
+    </header>
+
+    <div class="booking-content">
+      <div class="title-block">
+        <span class="eyebrow">A experiência começa aqui</span>
+        <h1>Agendamento <span>online</span></h1>
+        <p>Escolha como, com quem e quando cuidar do seu visual.</p>
+      </div>
+
+      <section class="section date-section" aria-labelledby="date-heading">
+        <div class="section-heading">
+          <div>
+            <span class="step">01</span>
+            <h2 id="date-heading">Escolha o dia</h2>
+          </div>
+          <div class="date-controls">
+            <button class="arrow-button" id="previous-dates" type="button" aria-label="Ver dias anteriores">‹</button>
+            <button class="arrow-button" id="next-dates" type="button" aria-label="Ver próximos dias">›</button>
+          </div>
+        </div>
+        <div class="date-list" id="date-list" aria-label="Dias disponíveis"></div>
+      </section>
+
+      <section class="section" aria-labelledby="service-heading">
+        <div class="section-heading">
+          <div>
+            <span class="step">02</span>
+            <h2 id="service-heading">Selecione o serviço</h2>
+          </div>
+        </div>
+        <div class="service-list" id="service-list">
+          <button class="service-option selected" type="button" data-service="Corte clássico" data-price="45"
+            aria-pressed="true">
+            <span class="service-icon" aria-hidden="true">✂</span>
+            <span class="service-copy"><b>Corte clássico</b><small>30 min</small></span>
+            <span class="service-price">R$ 45</span>
+          </button>
+          <button class="service-option" type="button" data-service="Barba completa" data-price="35"
+            aria-pressed="false">
+            <span class="service-icon" aria-hidden="true">◈</span>
+            <span class="service-copy"><b>Barba completa</b><small>30 min</small></span>
+            <span class="service-price">R$ 35</span>
+          </button>
+          <button class="service-option" type="button" data-service="Corte + barba" data-price="70"
+            aria-pressed="false">
+            <span class="service-icon" aria-hidden="true">✂</span>
+            <span class="service-copy"><b>Corte + barba</b><small>60 min</small></span>
+            <span class="service-price">R$ 70</span>
+          </button>
+          <button class="service-option" type="button" data-service="Acabamento" data-price="20" aria-pressed="false">
+            <span class="service-icon" aria-hidden="true">✦</span>
+            <span class="service-copy"><b>Acabamento</b><small>15 min</small></span>
+            <span class="service-price">R$ 20</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="barber-heading">
+        <div class="section-heading">
+          <div>
+            <span class="step">03</span>
+            <h2 id="barber-heading">Escolha o barbeiro</h2>
+          </div>
+        </div>
+        <div class="barber-list" id="barber-list">
+          <button class="barber-option selected" type="button" data-barber="Lucas" aria-pressed="true">
+            <img class="barber-avatar" src="images/Lucas.png" alt="Lucas" />
+            <b>Lucas</b>
+            <small>Especialista</small>
+          </button>
+          <button class="barber-option" type="button" data-barber="Mateus" aria-pressed="false">
+            <img class="barber-avatar" src="images/Mateus.png" alt="Mateus" />
+            <b>Mateus</b>
+            <small>Barbeiro</small>
+          </button>
+          <button class="barber-option" type="button" data-barber="João" aria-pressed="false">
+            <img class="barber-avatar" src="images/Jo%C3%A3o.png" alt="João" />
+            <b>João</b>
+            <small>Barbeiro</small>
+          </button>
+        </div>
+      </section>
+
+      <section class="section time-section" aria-labelledby="time-heading">
+        <div class="section-heading">
+          <div>
+            <span class="step">04</span>
+            <h2 id="time-heading">Horários disponíveis</h2>
+          </div>
+          <span class="selected-date-label" id="selected-date-label"></span>
+        </div>
+        <div class="time-list" id="time-list" aria-label="Horários disponíveis"></div>
+      </section>
+
+      <section class="section" aria-labelledby="customer-heading">
+        <div class="section-heading">
+          <div>
+            <span class="step">05</span>
+            <h2 id="customer-heading">Seus dados</h2>
+          </div>
+        </div>
+        <div class="customer-fields">
+          <label class="field-label" for="customer-name">Nome</label>
+          <input
+            class="customer-input"
+            id="customer-name"
+            name="customer-name"
+            type="text"
+            autocomplete="name"
+            placeholder="Seu nome completo"
+            required />
+          <label class="field-label" for="customer-phone">Telefone com DDD</label>
+          <input
+            class="customer-input"
+            id="customer-phone"
+            name="customer-phone"
+            type="tel"
+            autocomplete="tel"
+            inputmode="tel"
+            placeholder="(38) 99999-9999"
+            aria-describedby="phone-help"
+            required />
+          <small class="field-help" id="phone-help">Usaremos este número para preparar a confirmação no WhatsApp.</small>
+        </div>
+      </section>
+
+      <button class="confirm-button" id="confirm-button" type="button">
+        <span>Confirmar agendamento</span>
+        <span aria-hidden="true">→</span>
+      </button>
+      <p class="booking-note">O WhatsApp abrirá com a mensagem pronta; será necessário tocar em enviar.</p>
+      <div class="confirmation" id="confirmation" role="status" aria-live="polite" hidden>
+        <p id="confirmation-message"></p>
+        <a class="whatsapp-link" id="whatsapp-link" target="_blank" rel="noopener noreferrer" hidden>
+          Abrir WhatsApp para enviar a confirmação
+        </a>
+      </div>
+    </div>
+
+    <footer class="card-footer">
+      <span>BARBA ROXA</span>
+      <a class="barber-area-link" href="barbeiro.html">Área do barbeiro</a>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
